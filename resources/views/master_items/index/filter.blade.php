@@ -13,6 +13,7 @@
                 <input type="text" class="form-control" id="filter-nama">
             </div>
         </div>
+
         <div class="col-2">
             <div class="form-group">
                 <label>Harga Min</label>

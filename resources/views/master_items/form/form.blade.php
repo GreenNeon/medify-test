@@ -27,6 +27,18 @@
         <input type="number" class="form-control" name="laba" required  value="{{$item->laba ?? ''}}">
     </div>
 
+	<div class="form-group">
+		<label>Kategori</label>
+		<select class="form-control" name="kategori_ids[]" multiple>
+			@foreach($kategoris as $kategori)
+			<option value="{{ $kategori->id }}"
+				{{ in_array($kategori->id, $selectedKategoris) ? 'selected' : '' }}>
+				{{ $kategori->kode }} - {{ $kategori->nama }}
+			</option>
+			@endforeach
+		</select>
+	</div>
+
     @php $selected = $item->supplier ?? ''; @endphp
     <div class="form-group">
         <label>Supplier</label>

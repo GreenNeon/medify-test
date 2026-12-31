@@ -17,6 +17,14 @@
                             <td>:</td>
                             <td>{{$data->nama}}</td>
                         </tr>
+												
+				
+											<tr class="col-4">
+													<th>Kategori</th>
+													<td>:</td>
+													<td>{{ $data->kategoris->pluck('nama')->implode(', ') ?: '-'}}</td>
+											</tr>
+
 												<tr>
 													<th>Foto</th>
 													<td>:</td>
