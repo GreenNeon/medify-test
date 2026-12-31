@@ -5,7 +5,8 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="form-group mb-2">
-                <a href="{{url('master-items')}}" class="btn btn-secondary">Kembali ke Daftar Item</a>
+                <a href="{{url('kategori-items')}}" class="btn btn-secondary">Kembali ke Daftar Item</a>
+                <a href="{{url('kategori-items/download/pdf/'.$data->id)}}" class="btn btn-primary">Download PDF</a>
             </div>
             <div class="card">
                 <div class="card-header">Master Item</div>

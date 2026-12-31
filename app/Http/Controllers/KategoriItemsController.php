@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\KategoriItem;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class KategoriItemsController extends Controller
@@ -70,5 +71,17 @@ class KategoriItemsController extends Controller
 	{
 			KategoriItem::find($id)->delete();
 			return redirect('kategori-items');
+	}
+
+	public function downloadPDF($id) {
+		$kategori = KategoriItem::with('masterItems')->findOrFail($id);
+		$dateTime = now();
+
+		$pdf = Pdf::loadView('pdf.template', [
+			'kategori' => $kategori,
+			'dateTime' => $dateTime
+		]);
+
+		return $pdf->stream();
 	}
 }

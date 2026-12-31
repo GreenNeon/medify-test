@@ -40,3 +40,5 @@ Route::post('/kategori-items/form/{method}/{id?}', [App\Http\Controllers\Kategor
 
 Route::get('/kategori-items/view/{kode}', [App\Http\Controllers\KategoriItemsController::class, 'singleView']);
 Route::get('/kategori-items/delete/{id}', [App\Http\Controllers\KategoriItemsController::class, 'delete']);
+
+Route::get('/kategori-items/download/pdf/{id}', [App\Http\Controllers\KategoriItemsController::class, 'downloadPDF']);

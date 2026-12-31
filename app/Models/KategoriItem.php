@@ -15,6 +15,6 @@ class KategoriItem extends Model
 		protected $fillable = ['nama', 'kode'];
 
 		public function masterItems() {
-			return $this->belongsToMany(MasterItem::class, 'kategori_item_master_items', 'master_item_id', 'kategori_item_id');
+			return $this->belongsToMany(MasterItem::class, 'kategori_item_master_items', 'kategori_item_id', 'master_item_id');
 		}
 }
