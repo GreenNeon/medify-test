@@ -12,51 +12,20 @@
                 <div class="card-header">Master Item</div>
 
                 <div class="card-body">
-                    <table>
+                    <table class="mb-2">
+                        <tr>
+                            <th>Kode</th>
+                            <td>:</td>
+                            <td>{{$data->kode}}</td>
+                        </tr>
                         <tr>
                             <th>Nama</th>
                             <td>:</td>
                             <td>{{$data->nama}}</td>
                         </tr>
-												<tr>
-													<th>Foto</th>
-													<td>:</td>
-													<td>
-															@if(!empty($data->media_loc))
-																	<img src="{{ asset('storage/' . $data->media_loc) }}" alt="{{ $data->nama }}" width="150" class="img-thumbnail">
-															@else
-																	-
-															@endif
-													</td>
-												</tr>
-                        <tr>
-                            <th>Harga Beli</th>
-                            <td>:</td>
-                            <td>{{$data->harga_beli}}</td>
-                        </tr>
-                        <tr>
-                            <th>Laba</th>
-                            <td>:</td>
-                            <td>{{$data->laba}}</td>
-                        </tr>
-                        <tr>
-                            <th>Harga Jual</th>
-                            <td>:</td>
-                            <td>{{$data->harga_beli + $data->harga_beli * $data->laba / 100 }}</td>
-                        </tr>
-                        <tr>
-                            <th>Supplier</th>
-                            <td>:</td>
-                            <td>{{$data->supplier}}</td>
-                        </tr>
-                        <tr>
-                            <th>Jenis</th>
-                            <td>:</td>
-                            <td>{{$data->jenis}}</td>
-                        </tr>
                     </table>
-                    <a class="btn btn-info" href="{{url('master-items/form/edit')}}/{{$data->id}}">Edit</a>
-                    <a class="btn btn-danger" href="{{url('master-items/delete')}}/{{$data->id}}" onclick="return confirm('Are you sure you want to delete this item?');">Delete</a>
+                    <a class="btn btn-info" href="{{url('kategori-items/form/edit')}}/{{$data->id}}">Edit</a>
+                    <a class="btn btn-danger" href="{{url('kategori-items/delete')}}/{{$data->id}}" onclick="return confirm('Are you sure you want to delete this item?');">Delete</a>
                 </div>
             </div>
         </div>

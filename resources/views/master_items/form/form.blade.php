@@ -9,10 +9,11 @@
 
 		<div class="form-group">
         <label>Foto</label>
-        <input type="file" mimetype="images/*" class="form-control" name="foto" value="{{$item->foto ?? ''}}">
+        <input type="file" accept="images/*" class="form-control" name="foto" value="{{$item->foto ?? ''}}">
+				<img src="{{ asset('storage').'/'.$item->media_loc;}}" width="200">
     </div>
 
-    <div class="form-group">
+    <div class="form-group mt-4">
         <label>Nama</label>
         <input type="text" class="form-control" name="nama" required  value="{{$item->nama ?? ''}}">
     </div>

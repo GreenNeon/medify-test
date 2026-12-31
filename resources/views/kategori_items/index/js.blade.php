@@ -49,14 +49,7 @@
 
                     var html = `<a href="{{url('kategori-items/view/')}}/` + kode + `" class="btn btn-primary">View</a>`
 
-                    $.each(item, function(obj_name, obj_value) {
-                        if (obj_name == 'laba') return false;
-												if (obj_name == 'media_loc') array_temp.push(foto)
-                        else array_temp.push(obj_value)
-                    })
-                    array_temp.push(html)
-
-
+										array_temp = [item.kode, item.nama, html];
                     dataTableObj.row.add(array_temp).draw(true);
                 });
                 $('#loading-filter').hide();

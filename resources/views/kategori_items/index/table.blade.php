@@ -4,7 +4,6 @@
     <thead>
         <tr>
             <th>Kode</th>
-            <th>Foto</th>
             <th>Nama</th>
             <th>View</th>
         </tr>
