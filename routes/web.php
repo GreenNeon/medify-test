@@ -42,3 +42,4 @@ Route::get('/kategori-items/view/{kode}', [App\Http\Controllers\KategoriItemsCon
 Route::get('/kategori-items/delete/{id}', [App\Http\Controllers\KategoriItemsController::class, 'delete']);
 
 Route::get('/kategori-items/download/pdf/{id}', [App\Http\Controllers\KategoriItemsController::class, 'downloadPDF']);
+Route::get('/master-items/download/excel', [App\Http\Controllers\MasterItemsController::class, 'downloadExcel']);
