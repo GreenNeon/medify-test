@@ -17,6 +17,17 @@
                             <td>:</td>
                             <td>{{$data->nama}}</td>
                         </tr>
+												<tr>
+													<th>Foto</th>
+													<td>:</td>
+													<td>
+															@if(!empty($data->media_loc))
+																	<img src="{{ asset('storage/' . $data->media_loc) }}" alt="{{ $data->nama }}" width="150" class="img-thumbnail">
+															@else
+																	-
+															@endif
+													</td>
+												</tr>
                         <tr>
                             <th>Harga Beli</th>
                             <td>:</td>

@@ -44,12 +44,14 @@
                     var harga_jual = item.harga_beli + item.harga_beli * item.laba / 100;
                     harga_jual = Math.round(harga_jual)
                     var kode = item.kode;
+										var foto = item.media_loc ? `<img src="{{ asset('storage');}}/${item.media_loc}" width="60">`:'-';
 
                     var html = `<a href="{{url('master-items/view/')}}/` + kode + `" class="btn btn-primary">View</a>`
 
                     $.each(item, function(obj_name, obj_value) {
                         if (obj_name == 'laba') return false;
-                        array_temp.push(obj_value)
+												if (obj_name == 'media_loc') array_temp.push(foto)
+                        else array_temp.push(obj_value)
                     })
                     array_temp.push(harga_jual)
                     array_temp.push(item.supplier)

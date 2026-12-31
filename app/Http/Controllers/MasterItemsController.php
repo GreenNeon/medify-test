@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\MasterItem;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
 
 class MasterItemsController extends Controller
 {
@@ -25,7 +27,7 @@ class MasterItemsController extends Controller
         if (!empty($nama)) $data_search = $data_search->where('nama', 'LIKE', '%' . $nama . '%');
         if (!empty($hargamin)) $data_search = $data_search->where('harga_beli', '>=', $hargamin)->where('harga_beli', '<=', $hargamax);
 
-        $data_search = $data_search->select('kode', 'nama', 'jenis', 'harga_beli', 'laba', 'supplier')->orderBy('id')->get();
+        $data_search = $data_search->select('kode', 'media_loc', 'nama', 'jenis', 'harga_beli', 'laba', 'supplier')->orderBy('id')->get();
 
 
         return json_encode([
@@ -54,6 +56,8 @@ class MasterItemsController extends Controller
 
     public function formSubmit(Request $request, $method, $id = 0)
     {
+				$request->validate(['foto' => 'nullable|image']);
+
         if ($method == 'new') {
             $data_item = new MasterItem;
             $kode = MasterItem::count('id');
@@ -64,6 +68,22 @@ class MasterItemsController extends Controller
             $data_item = MasterItem::find($id);
             $kode = $data_item->kode;
         }
+
+				if ($request->hasFile('foto')) {
+					$pathExists = !empty($data_item->media_loc);
+					
+						// cari old path
+						//upload bar
+						// save loc
+					if ($pathExists) {
+						$fileExists = Storage::disk('public')->exists($data_item->media_loc);
+						if ($fileExists) {
+							Storage::disk('public')->delete($data_item->media_loc);
+						}
+					}
+
+					$data_item->media_loc = $request->file('foto')->store('items', 'public');
+				}
 
         $data_item->nama = $request->nama;
         $data_item->harga_beli = $request->harga_beli;
